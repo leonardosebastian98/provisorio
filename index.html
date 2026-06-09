@@ -217,17 +217,7 @@
         <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
         <div class="machine-selector">
           <label>Máquinas:</label>
-          <select id="machineSelector" onchange="changeMachineType()">
-            <option value="armadoras">Armadoras</option>
-            <option value="expansoras">Expansoras</option>
-            <option value="boquilladoras">Boquilladoras (61-67)</option>
-            <option value="engrafadoras">Engrafadoras (41-48)</option>
-            <option value="tester">Tester Estanqueidad (71-81)</option>
-            <option value="inyectora_km4000">Inyectora KM4000 (#92)</option>
-            <option value="inyectora_cosmos">Inyectora Cosmos 1500 (#91)</option>
-            <option value="balancines">Balancines (código GOL)</option>
-            <option value="test_paradas">Test Paradas</option>
-          </select>
+          <select id="machineSelector" onchange="changeMachineType()"></select>
         </div>
       </div>
     </div>
@@ -239,65 +229,86 @@
       armadoras: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQVrHs_GXmZGUMaOBjo4zr6mtNbFpf45WZ916Bj6LktK0i1F1gofWV_dnZfjam7MAbhDoQap_nZryeO/pub?gid=0&single=true&output=csv',
         name: 'Armadoras',
-        tco: 240,
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 6.0,
+        minPulse: 20,         // Filtro antirebote: ignorar pulsos < X segundos (0 = desactivado)
         ordersUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSziuoyPsKM3b1ndIAtcfyCGwy-2pvdOzjt0k0cACsxdhMkEv8pynKY8Ff1ryoBAg/pub?gid=1277864885&single=true&output=csv'
       },
       expansoras: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRkBYlgzc71g76k03IhGUA29lNMKjJl1rgB9WwzXcxT4uHgvzsySXs5tAuQHqQKglMLFgao6u4enqPC/pub?gid=0&single=true&output=csv',
         name: 'Expansoras',
-        tco: 35
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 6.0,
+        minPulse: 10
       },
       boquilladoras: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRyXM96q2hm6rpG8lqZC6MyFOpWmrofOyUh2wHuSByLUODy1AW3gwmurN3l_L8OUjVNyKzZnf9PQAg6/pub?gid=0&single=true&output=csv',
         name: 'Boquilladoras',
-        tco: 120,
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 10,
         description: '7 equipos (61-67), #1 dedicada a calefacción',
-        ordersUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSziuoyPsKM3b1ndIAtcfyCGwy-2pvdOzjt0k0cACsxdhMkEv8pynKY8Ff1ryoBAg/pub?gid=1885523891&single=true&output=csv'// ← RELLENAR URL de órdenes de fabricación aquí
+        ordersUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSziuoyPsKM3b1ndIAtcfyCGwy-2pvdOzjt0k0cACsxdhMkEv8pynKY8Ff1ryoBAg/pub?gid=1885523891&single=true&output=csv'
       },
       engrafadoras: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTey6-OpEpD1e2CBoJgya6E2aUjlexIIwEnbTYsXT2yXjU-1VFDYcJYDcRCYgw6HEI3crJMNSShjI3g/pub?gid=0&single=true&output=csv',
         name: 'Engrafadoras',
-        tco: 72,
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 10,
         description: '8 equipos (41-48), #2 calefacción (1 pieza/golpe), resto (1 pieza cada 2 golpes)',
-        ordersUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSziuoyPsKM3b1ndIAtcfyCGwy-2pvdOzjt0k0cACsxdhMkEv8pynKY8Ff1ryoBAg/pub?gid=898232097&single=true&output=csv' //← RELLENAR URL de órdenes de fabricación aquí
+        ordersUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSziuoyPsKM3b1ndIAtcfyCGwy-2pvdOzjt0k0cACsxdhMkEv8pynKY8Ff1ryoBAg/pub?gid=898232097&single=true&output=csv'
       },
       tester: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSILIiMU-mnFsNk5rDLgCr9f4I1tRuf85hyxjAYavD5yhp6OYNrAJhinh7z8gvvt490vk27DFqjGEPO/pub?gid=0&single=true&output=csv',
         name: 'Tester Estanqueidad',
         tco: 45,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 0,
         description: '11 equipos (71-81), códigos: TOK (OK), TNG (falla)',
-        multipleCodes: ['TOK', 'TNG'] // Acepta ambos códigos
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
+        multipleCodes: ['TOK', 'TNG']
       },
       inyectora_km4000: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQB4WKu2lAwiBUY2-RBqF69LjB4US4V3tHS5-HFmPtTIMmX1Gy-tWx4wC5ER76Bz8n7pEQIzrvpEiYQ/pub?gid=0&single=true&output=csv',
         name: 'Inyectora KM4000',
-        tco: 180,
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 30,
         description: 'Equipo #92'
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
       },
       inyectora_cosmos: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQKIOPE8g77gFjoCKpJt8P-sBUvgv2Nb-AX4650AB8FOYo84TKMCM0hztArZJu6Ci2gKz7tysF8TneW/pub?gid=0&single=true&output=csv',
         name: 'Inyectora Cosmos 1500',
-        tco: 210,
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 30,
         description: 'Equipo #91'
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
       },
       balancines: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToWFuhar0t6IouJWXKsQrNM7odX5io3O0EvKoax8T0L23HMpgWzTO3A__49IdxueKu7V97U4eV2It9/pub?gid=0&single=true&output=csv',
         name: 'Balancines',
-        tco: null, // No tiene TCO
+        tco: null,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 0,
         description: 'Golpes cada 5 minutos (código GOL)',
-        isGolMode: true // Modo especial: solo mostrar valores GOL reales
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
+        isGolMode: true
       },
       test_paradas: {
         csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUiakzejD8hVPitPVD2Uff-49CFgjQbeFcJlcNhAmBmhEexMf-lIW4d2LEQn-jQYzoVYZ5wqn_yI4k/pub?gid=0&single=true&output=csv',
         name: 'Test Paradas',
         tco: 251,
+        ofMode: 0,
+        simpleGapMin: 7.0,
+        minPulse: 0,
         description: 'Máquina de prueba para sistema de paradas'
-        // ordersUrl: '' ← RELLENAR URL de órdenes de fabricación aquí
       }
     };
 
@@ -663,6 +674,25 @@
     }
     
     // Obtener TCO activo para un timestamp y equipo específico (de la orden si existe, sino del config)
+    // Calcula el TCO óptimo como el percentil 10 más bajo de los gaps entre puntos reales.
+    // Solo considera gaps dentro del límite de ciclo activo (< gapMaximo).
+    function calcOptimalTCO(data, fallbackTCO, gapLimitMs) {
+      const limit = gapLimitMs ?? CONFIG.gapMaximo;
+      const gaps = [];
+      for (let i = 1; i < data.length; i++) {
+        const gap = (data[i].datetime - data[i-1].datetime) / 1000;
+        if (gap > 0 && gap < limit / 1000) {
+          gaps.push(gap);
+        }
+      }
+      if (gaps.length < 5) return fallbackTCO;
+      gaps.sort((a, b) => a - b);
+      const top10pct = Math.max(1, Math.floor(gaps.length * 0.10));
+      const best = gaps.slice(0, top10pct);
+      const optimal = Math.round(best.reduce((s, v) => s + v, 0) / best.length);
+      return optimal > 0 ? optimal : fallbackTCO;
+    }
+
     function getTCOForTimestamp(timestamp, equipment) {
       const specificOrders = fabricationOrders[equipment] || [];
       const allOrders = fabricationOrders['ALL'] || [];
@@ -862,6 +892,7 @@
               <div class="stat-value" id="stat-avg-${eq}">0</div>
               <div class="stat-label">${label2}</div>
             </div>
+            <div class="stat-item" id="stat-opttco-${eq}" style="display:none; color:#34d399; font-size:0.8em; align-self:center;"></div>
           </div>
         </div>
         
@@ -1014,7 +1045,23 @@
       
       const config = MACHINE_CONFIGS[currentMachineType];
       const isGolMode = config.isGolMode || false;
+      const isSimpleMode = (config.ofMode === 0) && !isGolMode;
       const tco = config.tco;
+
+      // En modo simple: calcular TCO óptimo del 10% más bajo de gaps
+      // y usarlo como referencia fija en lugar de las órdenes de fabricación
+      let simpleTCO = tco;
+      if (isSimpleMode) {
+        const prodData = data.filter(d => d.code !== 'P');
+        const simpleGapMs = (config.simpleGapMin ?? 3) * tco * 1000;
+        simpleTCO = calcOptimalTCO(prodData, tco, simpleGapMs);
+        equipmentSettings[eq].simpleTCO = simpleTCO;
+      }
+
+      // Multiplicador de gap para decidir si generar amarillos
+      // OF: usa gapTCO * 3 (hardcoded en el loop)
+      // Simple: usa simpleGapMin del config (por defecto 3)
+      const gapMinMult = isSimpleMode ? (config.simpleGapMin ?? 3) : 3;
       
       // MODO ESPECIAL: Balancines (GOL) - Solo mostrar valores reales sin procesamiento
       if (isGolMode) {
@@ -1042,9 +1089,13 @@
       const validForAvg = data.filter(d => d.code !== 'P' && d.value <= baseMaxAllowed);
       const avgVal = validForAvg.length > 0 ? Math.round(validForAvg.reduce((s, d) => s + d.value, 0) / validForAvg.length) : tco;
       const complete = [];
-      const verticalLines = []; // Para marcar períodos largos
+      const verticalLines = [];
       let lastRealTime = null;
-      const gapMaximo = CONFIG.gapMaximo; // 7.5 horas
+      // En modo simple: gapMaximo viene de simpleGapMin (horas × ms)
+      // En modo normal: gapMaximo global (7.5h)
+      const gapMaximo = isSimpleMode
+        ? (config.simpleGapMin ?? 7.5) * 60 * 60 * 1000
+        : CONFIG.gapMaximo;
       
       // PROCESAR PARADAS: Detectar rangos P0->P1/P2/P3
       const stopRanges = [];
@@ -1091,63 +1142,87 @@
       // Filtrar códigos P de los datos de producción
       data = data.filter(d => d.code !== 'P');
       
+      // Filtro antirebote: ignorar pulsos menores a minPulse segundos
+      if (config.minPulse > 0) {
+        data = data.filter(d => d.value >= config.minPulse);
+      }
+      
+      // ── PRE-CÁLCULO DE PERÍODOS (modo simple) ──────────────────────────
+      // Identificar períodos de trabajo antes del loop para poder usar
+      // el TCO óptimo por período durante la generación de amarillos
+      let simplePeriods = []; // [{ start, end, optTCO }]
+      
+      if (isSimpleMode && data.length > 0) {
+        const topPercent = config.topPercent ?? 0.30; // fracción configurable, default 10%
+        const cuts = [];
+        let pStart = data[0].datetime.getTime();
+        
+        for (let i = 1; i < data.length; i++) {
+          const gap = data[i].datetime - data[i-1].datetime;
+          if (gap > gapMaximo) {
+            cuts.push({ start: pStart, end: data[i-1].datetime.getTime() });
+            pStart = data[i].datetime.getTime();
+          }
+        }
+        cuts.push({ start: pStart, end: data[data.length-1].datetime.getTime() });
+        
+        simplePeriods = cuts.map(({ start, end }) => {
+          const pts = data.filter(d => {
+            const t = d.datetime.getTime();
+            return t >= start && t <= end;
+          });
+          if (pts.length < 3) return { start, end, optTCO: simpleTCO };
+          const allVals = pts.map(p => p.value).sort((a,b) => a-b);
+          const median  = allVals[Math.floor(allVals.length / 2)];
+          const cleanVals = allVals.filter(v => v <= median * 4);
+          const vals = cleanVals.length >= 3 ? cleanVals : allVals;
+          const n = Math.max(1, Math.floor(vals.length * topPercent));
+          const optTCO = Math.round(vals.slice(0, n).reduce((s,v)=>s+v,0) / n);
+          return { start, end, optTCO: optTCO > 0 ? optTCO : simpleTCO };
+        });
+      }
+      
+      // Helper: TCO activo en un timestamp para modo simple (por período)
+      function getSimpleTCOAt(ts) {
+        for (const p of simplePeriods) {
+          if (ts >= p.start && ts <= p.end) return p.optTCO;
+        }
+        return simpleTCO; // fallback
+      }
+      
       for (let i = 0; i < data.length; i++) {
         const cur = data[i];
         
-        // TCO DINÁMICO: Obtener TCO de la orden activa en este timestamp
-        const currentTCO = getTCOForTimestamp(cur.datetime.getTime(), eq);
+        // TCO activo: modo simple usa TCO óptimo del período; OF usa orden activa
+        const currentTCO = isSimpleMode
+          ? getSimpleTCOAt(cur.datetime.getTime())
+          : getTCOForTimestamp(cur.datetime.getTime(), eq);
         const maxAllowed = currentTCO * 4;
         const avgInt = currentTCO * 1000;
         
+        // Comparar siempre contra cur.value (dato crudo), nunca contra p.y
         const isOverLimit = cur.value > maxAllowed;
         
         if (lastRealTime) {
           const gap = cur.datetime - lastRealTime;
           
-          // TCO para el gap (usar TCO del último punto)
-          const gapTCO = getTCOForTimestamp(lastRealTime.getTime());
+          // TCO para evaluar el gap
+          const gapTCO = isSimpleMode
+            ? getSimpleTCOAt(lastRealTime.getTime())
+            : getTCOForTimestamp(lastRealTime.getTime(), eq);
           const gapAvgInt = gapTCO * 1000;
           
-          // Detectar período largo (>7.5 horas)
           if (gap > gapMaximo) {
-            // Marcar el último punto antes del período largo
-            verticalLines.push({
-              x: lastRealTime.getTime(),
-              label: 'Fin período'
-            });
+            // Gap largo: marcar líneas de período y pushear el punto en su posición real
+            verticalLines.push({ x: lastRealTime.getTime(), label: 'Fin período' });
+            verticalLines.push({ x: cur.datetime.getTime(), label: 'Inicio período' });
             
-            // Marcar el primer punto después del período largo
-            verticalLines.push({
-              x: cur.datetime.getTime(),
-              label: 'Inicio período'
-            });
-            
-            // El primer punto después de gap largo debe estar en tiempo estándar
             if (isOverLimit) {
-              // Remover amarillos anteriores coincidentes
-              const tolerance = (currentTCO / 2) * 1000;
-              const coincidentIndices = [];
-              
-              for (let idx = complete.length - 1; idx >= 0; idx--) {
-                const p = complete[idx];
-                if (p.isProjected && !p.isHollow && 
-                    p.x < cur.datetime.getTime() && 
-                    Math.abs(p.x - cur.datetime.getTime()) <= tolerance) {
-                  coincidentIndices.push(idx);
-                }
-              }
-              
-              for (const idx of coincidentIndices) {
-                complete.splice(idx, 1);
-              }
-              
               complete.push({ x: cur.datetime.getTime(), y: currentTCO, isProjected: false, isHollow: true, realValue: cur.value });
             } else {
-              // Punto normal, ajustar a tiempo estándar (TCO antes del punto real)
-              const adjustedTime = new Date(cur.datetime.getTime() - avgInt);
-              complete.push({ x: adjustedTime.getTime(), y: cur.value, isProjected: false, isHollow: false });
+              complete.push({ x: cur.datetime.getTime(), y: cur.value, isProjected: false, isHollow: false });
             }
-          } else if (gap > gapAvgInt * 3) {
+          } else if (gap > gapAvgInt * gapMinMult) {
             // Gap normal (>3×TCO pero <gapMaximo)
             let pt = new Date(lastRealTime.getTime() + gapAvgInt);
             const targetTime = cur.datetime;
@@ -1157,19 +1232,20 @@
             const MAX_YELLOW_POINTS = 10000;
             
             while (pt < targetTime && safetyCounter < MAX_YELLOW_POINTS) {
-              // Usar TCO de la orden activa en cada punto amarillo
-              const yellowTCO = getTCOForTimestamp(pt.getTime(), eq);
+              const yellowTCO = isSimpleMode
+                ? getSimpleTCOAt(pt.getTime())
+                : getTCOForTimestamp(pt.getTime(), eq);
               const stopType = getStopType(pt.getTime());
               complete.push({ 
                 x: pt.getTime(), 
                 y: yellowTCO, 
                 isProjected: true, 
                 isHollow: false,
-                stopType: stopType // 'red', 'green', 'gray', o null
+                stopType: stopType
               });
-              
-              // Incrementar usando el TCO del siguiente punto
-              const nextYellowTCO = getTCOForTimestamp(pt.getTime() + 1000, eq); // +1 segundo
+              const nextYellowTCO = isSimpleMode
+                ? getSimpleTCOAt(pt.getTime() + 1000)
+                : getTCOForTimestamp(pt.getTime() + 1000, eq);
               pt = new Date(pt.getTime() + (nextYellowTCO * 1000));
               safetyCounter++;
             }
@@ -1254,20 +1330,21 @@
       
       // Proyecciones hasta ahora
       const now = new Date(), since = now - lastRealTime;
-      // TCO del último punto para calcular si hay gap
-      const lastTCO = getTCOForTimestamp(lastRealTime ? lastRealTime.getTime() : now.getTime(), eq);
+      const lastTCO = isSimpleMode
+        ? getSimpleTCOAt(lastRealTime ? lastRealTime.getTime() : now.getTime())
+        : getTCOForTimestamp(lastRealTime ? lastRealTime.getTime() : now.getTime(), eq);
       const lastAvgInt = lastTCO * 1000;
       
-      if (since > lastAvgInt * 3) {
+      if (since > lastAvgInt * gapMinMult) {
         let pt = new Date(lastRealTime.getTime() + lastAvgInt);
         
-        // SEGURIDAD: Limitar proyecciones
         let safetyCounter = 0;
         const MAX_PROJECTIONS = 5000;
         
         while (pt <= now && safetyCounter < MAX_PROJECTIONS) {
-          // Usar TCO de la orden activa en cada proyección
-          const projTCO = getTCOForTimestamp(pt.getTime(), eq);
+          const projTCO = isSimpleMode
+            ? simpleTCO
+            : getTCOForTimestamp(pt.getTime(), eq);
           const stopType = getStopType(pt.getTime());
           complete.push({ 
             x: pt.getTime(), 
@@ -1503,49 +1580,151 @@
           };
         });
       } else {
-        // Si no hay órdenes, usar TCO estático del config
-        annotations.tcoLine = {
-          type: 'line',
-          yMin: tco,
-          yMax: tco,
-          borderColor: '#fbbf24',
-          borderWidth: 1,
-          borderDash: [5, 5],
-          label: {
-            content: `TCO: ${tco}s`,
-            enabled: true,
-            position: 'end',
-            backgroundColor: 'rgba(251, 191, 36, 0.8)',
-            color: '#000',
-            font: { size: 10 }
-          }
-        };
+        // Sin órdenes: línea TCO estática del config (solo en modo OF)
+        if (!isSimpleMode) {
+          annotations.tcoLine = {
+            type: 'line',
+            yMin: tco,
+            yMax: tco,
+            borderColor: '#fbbf24',
+            borderWidth: 1,
+            borderDash: [5, 5],
+            label: {
+              content: `TCO: ${tco}s`,
+              enabled: true,
+              position: 'end',
+              backgroundColor: 'rgba(251, 191, 36, 0.8)',
+              color: '#000',
+              font: { size: 10 }
+            }
+          };
+        }
+        // En modo simple: la línea TCO la genera periodTCO${pi} por período
       }
       
-      verticalLines.forEach((line, idx) => {
-        annotations[`vline${idx}`] = {
-          type: 'line',
-          xMin: line.x,
-          xMax: line.x,
-          yMin: (value) => value.chart.scales.y.min,
-          yMax: (value) => {
-            const yScale = value.chart.scales.y;
-            const range = yScale.max - yScale.min;
-            return yScale.min + (range * 0.2); // 20% de altura
-          },
-          borderColor: '#ff6b6b',
-          borderWidth: 3,
-          borderDash: [5, 5],
-          label: {
-            content: line.label,
-            enabled: true,
-            position: 'start',
-            backgroundColor: 'rgba(255, 107, 107, 0.8)',
-            color: 'white',
-            font: { size: 10 }
-          }
-        };
-      });
+      // ── Anotaciones de líneas verticales de período ──────────────────
+      // En modo simple: líneas completas rojas punteadas + tooltip de eficiencia
+      // En modo normal: líneas cortas (20%) azules
+
+      if (isSimpleMode) {
+        // Líneas verticales rojas punteadas completas en cada corte de período
+        verticalLines.forEach((line, idx) => {
+          annotations[`vline${idx}`] = {
+            type: 'line',
+            xMin: line.x,
+            xMax: line.x,
+            borderColor: 'rgba(239, 68, 68, 0.6)',
+            borderWidth: 2,
+            borderDash: [6, 4]
+          };
+        });
+
+        // Tooltip de eficiencia y línea TCO por período (usa simplePeriods pre-calculados)
+        simplePeriods.forEach((sp, pi) => {
+          // Todos los puntos reales del período (azules + lentos/huecos)
+          const realPoints   = complete.filter(p =>
+            !p.isProjected && p.x >= sp.start && p.x <= sp.end
+          );
+          const yellowPoints = complete.filter(p =>
+            p.isProjected && !p.isHollow && p.x >= sp.start && p.x <= sp.end
+          );
+
+          if (realPoints.length + yellowPoints.length < 3) return;
+
+          const optTCO = sp.optTCO;
+          const midX   = (sp.start + sp.end) / 2;
+
+          // Izquierda: piezas hechas = todos los puntos reales (incluyendo lentos)
+          const hechas = realPoints.length;
+
+          // Derecha: piezas posibles = duración del período / TCO óptimo
+          const duracionMs = sp.end - sp.start;
+          const posibles   = Math.round(duracionMs / 1000 / optTCO);
+
+          const ocupacion = Math.min(1, hechas / Math.max(posibles, 1));
+
+          const velSum  = realPoints.reduce((s, p) => {
+            const v = p.realValue ?? p.y;
+            return s + Math.min(1, optTCO / Math.max(v, 1));
+          }, 0);
+          const velocidad = realPoints.length > 0 ? velSum / realPoints.length : 0;
+
+          const efficiency = Math.round(ocupacion * velocidad * 100);
+
+          const color = efficiency >= 85 ? '#16a34a'
+                      : efficiency >= 65 ? '#f59e0b'
+                      : '#dc2626';
+
+          annotations[`periodLabel${pi}`] = {
+            type: 'label',
+            xValue: midX,
+            yValue: ctx => {
+              const ys = ctx.chart.scales.y;
+              return ys.max - (ys.max - ys.min) * 0.22;
+            },
+            content: [
+              `Ef: ${efficiency}%`,
+              `${hechas} / ${posibles} piezas`,
+              `TCO ópt: ${optTCO}s`
+            ],
+            backgroundColor: 'rgba(0,0,0,0.65)',
+            color: color,
+            font: { size: 20, weight: 'bold', family: 'monospace' },
+            padding: { x: 10, y: 7 },
+            borderRadius: 10,
+            textAlign: 'center',
+            borderColor: color,
+            borderWidth: 2,
+            periodData: { eq, startTime: sp.start, endTime: sp.end }
+          };
+
+          annotations[`periodTCO${pi}`] = {
+            type: 'line',
+            xMin: sp.start,
+            xMax: sp.end,
+            yMin: optTCO,
+            yMax: optTCO,
+            borderColor: '#fbbf24',
+            borderWidth: 1,
+            borderDash: [5, 5],
+            label: {
+              content: `TCO ópt: ${optTCO}s`,
+              enabled: true,
+              position: 'end',
+              backgroundColor: 'rgba(251, 191, 36, 0.8)',
+              color: '#000',
+              font: { size: 10 }
+            }
+          };
+        });
+
+      } else {
+        // Modo normal: líneas cortas azules (comportamiento original)
+        verticalLines.forEach((line, idx) => {
+          annotations[`vline${idx}`] = {
+            type: 'line',
+            xMin: line.x,
+            xMax: line.x,
+            yMin: (value) => value.chart.scales.y.min,
+            yMax: (value) => {
+              const yScale = value.chart.scales.y;
+              const range = yScale.max - yScale.min;
+              return yScale.min + (range * 0.2);
+            },
+            borderColor: '#ff6b6b',
+            borderWidth: 3,
+            borderDash: [5, 5],
+            label: {
+              content: line.label,
+              enabled: true,
+              position: 'start',
+              backgroundColor: 'rgba(255, 107, 107, 0.8)',
+              color: 'white',
+              font: { size: 10 }
+            }
+          };
+        });
+      }
       
       if (charts[eq]) {
         charts[eq].data.datasets[0].data = complete;
@@ -1627,20 +1806,14 @@
                   label: c => {
                     const config = MACHINE_CONFIGS[currentMachineType];
                     const unit = config.useGolCode ? ' piezas' : ' seg';
-                    const point = complete[c.dataIndex];
+                    // Leer siempre desde el dataset actual, no del closure
+                    const liveData = c.chart.data.datasets[0].data;
+                    const point = liveData[c.dataIndex];
                     
-                    // Validar que point existe
-                    if (!point) {
-                      return `Valor: ${c.parsed.y}${unit}`;
-                    }
+                    if (!point) return `Valor: ${c.parsed.y}${unit}`;
                     
-                    // Mostrar código si es TOK o TNG
-                    if (point.code === 'TOK') {
-                      return `✅ Aprobado: ${c.parsed.y}${unit}`;
-                    }
-                    if (point.code === 'TNG') {
-                      return `❌ Rechazado: ${c.parsed.y}${unit}`;
-                    }
+                    if (point.code === 'TOK') return `✅ Aprobado: ${c.parsed.y}${unit}`;
+                    if (point.code === 'TNG') return `❌ Rechazado: ${c.parsed.y}${unit}`;
                     
                     if (point.isHollow) {
                       return `🔵 Proceso lento: ${point.realValue}${unit} (excede TCO)`;
@@ -1686,15 +1859,7 @@
                 }
               },
               y: {
-                beginAtZero: true,
-                suggestedMax: function(context) {
-                  const data = context.chart.data.datasets[0].data;
-                  if (data && data.length > 0) {
-                    const maxY = Math.max(...data.map(d => d.y || 0));
-                    return maxY * 1.1; // 10% más
-                  }
-                  return undefined;
-                },
+                beginAtZero: false,
                 grid: { color: 'rgba(0,0,0,0.05)' },
                 ticks: { 
                   color: '#666',
@@ -1848,15 +2013,7 @@
                 title: { display: true, text: 'Hora', color: '#666', font: { weight: 'bold', size: 14 } }
               },
               y: {
-                beginAtZero: true,
-                suggestedMax: function(context) {
-                  const data = context.chart.data.datasets[0].data;
-                  if (data && data.length > 0) {
-                    const maxY = Math.max(...data.map(d => d.y || 0));
-                    return maxY * 1.05;
-                  }
-                  return undefined;
-                },
+                beginAtZero: false,
                 grid: { color: 'rgba(0,0,0,0.05)' },
                 ticks: { color: '#666', font: { weight: 'bold' } },
                 title: { display: true, text: 'Golpes (cada 5 min)', color: '#666', font: { weight: 'bold', size: 14 } }
@@ -1912,38 +2069,60 @@
       if (!chart) return;
       
       const xScale = chart.scales.x;
-      const yScale = chart.scales.y;
-      const data = chart.data.datasets[0].data;
+      const data   = chart.data.datasets[0].data;
       
-      // Filtrar puntos visibles en el viewport actual
-      const visibleData = data.filter(d => {
-        return d.x >= xScale.min && d.x <= xScale.max && 
-               d.y >= yScale.min && d.y <= yScale.max;
-      });
+      // Puntos dentro de la ventana X visible (misma lógica que las stats)
+      const visibleData = data.filter(d => d.x >= xScale.min && d.x <= xScale.max);
       
-      // Verificar si es modo GOL (Balancines)
-      const config = MACHINE_CONFIGS[currentMachineType];
+      // ── Ajustar escala Y a lo visible ────────────────────────────────
+      if (visibleData.length > 0) {
+        const ys   = visibleData.map(d => d.y);
+        const yMin = Math.min(...ys);
+        const yMax = Math.max(...ys);
+        const pad  = Math.max((yMax - yMin) * 0.1, yMax * 0.05, 1);
+        
+        chart.options.scales.y.min = Math.max(0, Math.floor(yMin - pad));
+        chart.options.scales.y.max = Math.ceil(yMax + pad);
+        chart.options.scales.y.suggestedMax = undefined;
+        chart.options.scales.y.beginAtZero  = false;
+        chart.update('none');
+      }
+
+      // ── Stats en el card ─────────────────────────────────────────────
+      const config    = MACHINE_CONFIGS[currentMachineType];
       const isGolMode = config.isGolMode || false;
       
+      // Re-filtrar con el Y actualizado
+      const yScale     = chart.scales.y;
+      const visibleAll = visibleData.filter(d => d.y >= yScale.min && d.y <= yScale.max);
+      
       if (isGolMode) {
-        // MODO GOL: Mostrar suma total de golpes y cantidad de registros
-        const totalGolpes = visibleData.reduce((sum, d) => sum + d.y, 0);
-        const cantidadRegistros = visibleData.length;
-        
+        const totalGolpes       = visibleAll.reduce((sum, d) => sum + d.y, 0);
+        const cantidadRegistros = visibleAll.length;
         document.getElementById(`stat-total-${eq}`).textContent = totalGolpes.toLocaleString('es-AR');
-        document.getElementById(`stat-avg-${eq}`).textContent = cantidadRegistros;
+        document.getElementById(`stat-avg-${eq}`).textContent   = cantidadRegistros;
       } else {
-        // MODO NORMAL: Procesos y promedio
-        const processes = visibleData.filter(d => !d.isProjected);
+        const processes    = visibleAll.filter(d => !d.isProjected);
+        const isSimpleMode = (config.ofMode === 0) && !isGolMode;
         
         if (processes.length > 0) {
           const values = processes.map(d => d.realValue || d.y);
-          const avg = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+          const avg    = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
           document.getElementById(`stat-total-${eq}`).textContent = processes.length;
-          document.getElementById(`stat-avg-${eq}`).textContent = avg;
+          document.getElementById(`stat-avg-${eq}`).textContent   = avg;
         } else {
           document.getElementById(`stat-total-${eq}`).textContent = 0;
-          document.getElementById(`stat-avg-${eq}`).textContent = '-';
+          document.getElementById(`stat-avg-${eq}`).textContent   = '-';
+        }
+        
+        const optTCOEl = document.getElementById(`stat-opttco-${eq}`);
+        if (optTCOEl) {
+          if (isSimpleMode && equipmentSettings[eq]?.simpleTCO) {
+            optTCOEl.textContent = `TCO óptimo: ${equipmentSettings[eq].simpleTCO}s`;
+            optTCOEl.style.display = '';
+          } else {
+            optTCOEl.style.display = 'none';
+          }
         }
       }
     }
@@ -2024,7 +2203,6 @@
             const annotation = annotations[key];
             const order = annotation.orderData;
             
-            // Calcular posición del tooltip
             const xScale = chart.scales.x;
             const yScale = chart.scales.y;
             
@@ -2032,14 +2210,29 @@
             const tooltipY = yScale.max * 0.85;
             const tooltipYPixel = yScale.getPixelForValue(tooltipY);
             
-            // Dimensiones aproximadas del tooltip (140px ancho, ~100px alto)
             const tooltipWidth = 140;
             const tooltipHeight = 100;
             
             if (x >= tooltipX && x <= tooltipX + tooltipWidth &&
                 y >= tooltipYPixel - tooltipHeight && y <= tooltipYPixel) {
-              // Click en el tooltip - hacer zoom a la orden
               zoomToOrder(eq, order);
+              e.stopPropagation();
+              return;
+            }
+          }
+          
+          // Click en tooltip de período (modo simple)
+          if (key.startsWith('periodLabel') && annotations[key].periodData) {
+            const pd = annotations[key].periodData;
+            const xScale = chart.scales.x;
+            const yScale = chart.scales.y;
+            
+            const centerPixelX = xScale.getPixelForValue((pd.startTime + pd.endTime) / 2);
+            const centerPixelY = yScale.getPixelForValue(yScale.max - (yScale.max - yScale.min) * 0.08);
+            
+            // Área de click aproximada al tamaño del label
+            if (Math.abs(x - centerPixelX) < 120 && Math.abs(y - centerPixelY) < 50) {
+              zoomToOrder(eq, { startTime: pd.startTime, endTime: pd.endTime });
               e.stopPropagation();
               return;
             }
@@ -2485,6 +2678,18 @@ Generado: ${new Date().toLocaleString('es-AR')}`;
         alert('No se pudo copiar al portapapeles');
       });
     }
+
+    // Generar opciones del selector desde MACHINE_CONFIGS
+    (function buildSelector() {
+      const sel = document.getElementById('machineSelector');
+      Object.entries(MACHINE_CONFIGS).forEach(([key, cfg]) => {
+        if (!cfg || !cfg.csvUrl || !cfg.name) return; // ignorar inválidas
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = cfg.name;
+        sel.appendChild(opt);
+      });
+    })();
 
     setInterval(() => loadData(), CONFIG.updateInterval);
     loadData();
